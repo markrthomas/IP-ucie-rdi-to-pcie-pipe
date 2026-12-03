@@ -25,3 +25,5 @@ test/uvm/UVM_README.pdf
 wave.log
 /test/random/runs/
 /docker/last-run-metrics.json
+/metrics/_capture/
+/.railway-import/
