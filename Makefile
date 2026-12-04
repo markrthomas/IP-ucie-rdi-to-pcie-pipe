@@ -2,7 +2,10 @@
 .PHONY: all check ci clean coverage coverage_summary coverage-summary docs_check docs-check docs_pdf formal help lint nl1 quick regress regress_all regress-all regress_cov regress-cov regress_nl1 regress-nl1 repo_status repo-status sim simv smoke test uvm uvm_compile uvm_pdf uvm_run verilator verilator_cov verilator_debug verilator_nl1 vivado wave xsim questa
 
 VERILATOR ?= $(shell command -v verilator_bin 2>/dev/null || command -v verilator 2>/dev/null)
-VERILATOR_ROOT := $(shell if [ -n "$(VERILATOR)" ]; then realpath "$$(dirname "$(VERILATOR)")/../share/verilator"; fi)
+# Asked from the verilator binary itself (`--getenv`), not guessed as <bin>/../share/verilator: the guess
+# broke for a symlinked binary and for an in-tree build (~/verilator).  `env -u` keeps a stale exported
+# VERILATOR_ROOT (e.g. from oss-cad-suite's environment) from leaking in.
+VERILATOR_ROOT := $(shell [ -n "$(VERILATOR)" ] && env -u VERILATOR_ROOT $(VERILATOR) --getenv VERILATOR_ROOT 2>/dev/null)
 VERILATOR_INC := $(VERILATOR_ROOT)/include
 VERILATOR_CPP_CORE = $(VERILATOR_INC)/verilated.cpp $(VERILATOR_INC)/verilated_vcd_c.cpp \
 	$(VERILATOR_INC)/verilated_threads.cpp
