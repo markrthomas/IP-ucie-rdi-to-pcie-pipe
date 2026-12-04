@@ -1,0 +1,20 @@
+{
+  "title": "UCIe RDI to PCIe PIPE Bridge",
+  "rtl": {
+    "dir": "src",
+    "top": "ucie_rdi_to_pcie_pipe_bridge"
+  },
+  "auto": {
+    "design": true,
+    "formal": true,
+    "junit": true,
+    "lcov": true,
+    "resource": true,
+    "swarm": true
+  },
+  "tests": [],
+  "extract": [],
+  "json": [],
+  "estimates": [],
+  "gaps": []
+}
