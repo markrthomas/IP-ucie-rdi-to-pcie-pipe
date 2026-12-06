@@ -1,6 +1,15 @@
 
 # UCIe RDI to PCIe PIPE Bridge
 
+<!-- hardware-use-disclaimer -->
+> **Disclaimer: not for use in real hardware as is.** This repository is a design-verification
+> and research project. Its RTL, testbenches and models are based on UCIe (UCIe Consortium), PCI Express (PCI-SIG) and the Intel PIPE specification. It must not be used
+> in a real hardware project (silicon, FPGA or any shipping product) unless that project meets the
+> requirements of those standards: obtaining the specifications under their terms, and any
+> membership, licensing, compliance or conformance testing and certification the standards
+> bodies require. Passing the tests here does not establish compliance with any standard. The
+> material is provided as is, without warranty of any kind.
+
 A production-grade SystemVerilog hardware bridge that converts UCIe 1.0 RDI (Reduced Die-to-Die Interface) signals to PCIe Gen 4 PIPE format. Designed for Verilator simulation with comprehensive verification, CRC support, and formal assertions.
 
 ## Features
